@@ -596,3 +596,344 @@ button:hover {
     width: 100px;
   }
 }
+
+/* Code of Canon Law */
+.canon-law {
+  font-family: Georgia, "Times New Roman", serif;
+  margin: 0;
+  padding: 0 1rem 4rem;
+}
+
+.canon-law .font-size-control {
+  margin: 0 -1rem;
+  flex-wrap: wrap;
+}
+
+.canon-law .font-size-control input[type="range"] {
+  width: min(25vw, 400px);
+}
+
+.canon-law main {
+  max-width: 110rem;
+  margin: auto;
+}
+
+.canon-law h1,
+.canon-law .canon-book-heading {
+  text-align: center;
+}
+
+.canon-law .canon-book-heading,
+.canon-law .canon-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.canon-law .canon-book-heading .english,
+.canon-law .canon-book-heading .latin,
+.canon-law .canon-heading .english,
+.canon-law .canon-heading .latin {
+  display: block;
+}
+
+.canon-law .canon-book-heading:has(.hide-column),
+.canon-law .canon-heading:has(.hide-column) {
+  grid-template-columns: 1fr;
+}
+
+.canon-law .canon-parallel tr:has(.hide-column) td:not(.hide-column) {
+  width: 100%;
+}
+
+.canon-law .canon-source {
+  margin: .75em 0;
+  font-size: .9rem;
+}
+
+.canon-law .canon-nav {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+
+.canon-law .canon-heading {
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  color: #171717;
+  background: #ddd;
+  padding: .45em .65em;
+  border: 1px solid #aaa;
+  border-radius: 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+  align-items: baseline;
+}
+
+.canon-law .canon-heading:hover,
+.canon-law .canon-heading.active {
+  background: #e6e9f5;
+}
+
+.canon-law .canon-heading::after {
+  content: none;
+}
+
+.canon-law .canon-section .canon-section {
+  margin-left: .6em;
+}
+
+.canon-law .level-1>.canon-heading {
+  color: #222;
+}
+
+.canon-law .level-2>.canon-heading {
+  color: #333;
+}
+
+.canon-law .level-3>.canon-heading {
+  color: #b00000;
+}
+
+.canon-law .level-4>.canon-heading {
+  color: #164eab;
+}
+
+.canon-law .level-5>.canon-heading {
+  color: #884418;
+}
+
+.canon-law .content {
+  background: transparent;
+  overflow: visible;
+}
+
+.canon-law .canon-parallel {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.canon-law .canon-parallel td {
+  width: 50%;
+  padding: .35em .65em;
+  overflow-wrap: anywhere;
+}
+
+.canon-law .canon-parallel tr+tr:not(:has(.canon-label.paragraph, .canon-label.item)) td {
+  border-top: 1px solid #e2e2e2;
+}
+
+.canon-law .canon-parallel p {
+  margin: 0;
+  display: inline;
+}
+
+.canon-law .canon-parallel p+p::before {
+  content: " ";
+}
+
+.canon-law .canon-label {
+  font-weight: bold;
+  margin-right: .35em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.canon-law .canon-label.canon {
+  color: #164eab;
+}
+
+.canon-law .canon-label.paragraph {
+  color: #b00000;
+  margin-left: .8em;
+}
+
+.canon-law .canon-label.item {
+  color: #007332;
+  margin-left: 1.6em;
+}
+
+.canon-law .canon-label:hover {
+  text-decoration: underline;
+}
+
+.canon-law .paste-latin {
+  color: #666;
+}
+
+.canon-law .canon-search input {
+  display: block;
+  width: min(100%, 42rem);
+  box-sizing: border-box;
+  font: inherit;
+  padding: .45em;
+}
+
+.canon-law .canon-search label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: .25em;
+}
+
+.canon-law #canonResults ul {
+  padding-left: 1.5em;
+}
+
+.canon-law #canonResults li {
+  margin: .3em 0;
+}
+
+.canon-law .canon-outline ul {
+  padding-left: 1.5em;
+}
+
+.canon-law .canon-outline li {
+  margin: .3em 0;
+}
+
+.canon-law .canon-outline summary {
+  cursor: pointer;
+}
+
+.canon-law .canon-index-actions button {
+  font: inherit;
+}
+
+.canon-law :target {
+  outline: 2px solid #a47c28;
+  outline-offset: 2px;
+}
+
+.canon-law .english.hide-column,
+.canon-law .latin.hide-column {
+  display: none !important;
+}
+
+@media (max-width: 700px) {
+  .canon-law {
+    padding: 0 .5rem 3rem;
+  }
+
+  .canon-law .font-size-control {
+    margin: 0 -.5rem;
+  }
+
+  .canon-law .canon-parallel,
+  .canon-law .canon-parallel tbody,
+  .canon-law .canon-parallel tr,
+  .canon-law .canon-parallel td {
+    display: block;
+    width: auto;
+  }
+
+  .canon-law .canon-parallel td {
+    padding: .35em .4em;
+  }
+
+  .canon-law .canon-parallel td.latin {
+    border-top: 1px dashed #ccc;
+  }
+
+  .canon-law .canon-heading,
+  .canon-law .canon-book-heading {
+    grid-template-columns: 1fr;
+    gap: .25em;
+  }
+
+  .canon-law .canon-section .canon-section {
+    margin-left: .35em;
+  }
+}
+
+/* Use each expandable row's disclosure arrow in place of its list bullet. */
+.canon-law .canon-outline li:has(> details) {
+  list-style: none;
+}
+
+
+/* Canon Law outline hierarchy */
+.canon-law .canon-outline>li>details>summary>a {
+  font-size: 1.15em;
+  font-weight: 750;
+  letter-spacing: .02em;
+}
+
+.canon-law .canon-outline>li>details>ul>li>a,
+.canon-law .canon-outline>li>details>ul>li>details>summary>a {
+  font-size: 1.03em;
+  font-weight: 700;
+}
+
+.canon-law .canon-outline ul ul>li>a,
+.canon-law .canon-outline ul ul>li>details>summary>a {
+  font-size: .96em;
+  font-weight: 550;
+}
+
+.canon-law .canon-outline ul ul ul>li>a,
+.canon-law .canon-outline ul ul ul>li>details>summary>a {
+  font-size: .91em;
+  font-weight: 450;
+  font-style: italic;
+}
+
+.canon-law .canon-outline ul ul ul ul>li>a,
+.canon-law .canon-outline ul ul ul ul>li>details>summary>a {
+  font-size: .87em;
+}
+
+/* Align expandable outline arrows with sibling list markers. */
+.canon-law .canon-outline li:has(> details)>details>summary {
+  list-style: none;
+}
+
+.canon-law .canon-outline li:has(> details)>details>summary::before {
+  content: "▸";
+  display: inline-block;
+  width: 1em;
+  margin-left: -1em;
+  text-align: center;
+}
+
+.canon-law .canon-outline li:has(> details)>details[open]>summary::before {
+  content: "▾";
+}
+
+/* Canon Law outline bullet cycle */
+.canon-law .canon-outline {
+  list-style-type: disc;
+}
+
+.canon-law .canon-outline ul {
+  list-style-type: circle;
+}
+
+.canon-law .canon-outline ul ul {
+  list-style-type: square;
+}
+
+.canon-law .canon-outline ul ul ul {
+  list-style-type: "□";
+}
+
+.canon-law .canon-outline ul ul ul ul {
+  list-style-type: disc;
+}
+
+.canon-law .canon-outline ul ul ul ul ul {
+  list-style-type: circle;
+}
+
+/* Add space after the open-square outline marker. */
+.canon-law .canon-outline ul ul ul {
+  list-style-type: "\25A1\2002";
+}
+
+/* Canon Law outline canon-range styling */
+.canon-law .canon-outline .canon-range {
+  color: red;
+  font-weight: 600;
+  white-space: nowrap;
+}
